@@ -9,6 +9,18 @@ author_profile: true
 
 {% assign activities_sorted = site.activities | sort: 'date' | reverse %}
 
+<h2>Research Visits</h2><hr />
 {% for post in activities_sorted %}
-  {% include archive-single.html %}
+  {% if post.type == "visit" %}
+    {% include archive-single.html %}
+  {% endif %}
+{% endfor %}
+
+<br><br>
+
+<h2>Outreach & Service</h2><hr />
+{% for post in activities_sorted %}
+  {% if post.type != "visit" %}
+    {% include archive-single.html %}
+  {% endif %}
 {% endfor %}

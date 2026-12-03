@@ -26,7 +26,7 @@ author:
   avatar           : "nada.jpeg"
   name             : "Nada Zine"
   pronouns         : # example: "she/her"  
-  bio              : "2nd year PhD Student"
+  bio              : "3rd year PhD Student"
   location         : "Lille, France"
   employer         : "Inria, University of Lille"
   uri              : # URL
@@ -87,7 +87,9 @@ publication_category:
   manuscripts:
     title: 'Journal Articles'    
   conferences:
-    title: 'Conference Papers'
+    title: 'Conference & Workshop Papers'
+  preprints:
+    title: 'Preprints (Under Review)'
   talks:
     title: 'Talks & Presentations'
 

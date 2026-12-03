@@ -42,7 +42,7 @@
 
     <p class="page__meta" style="margin-top: 5px; color: #666;">
         {% if post.collection == 'teaching' %}
-          {% if post.level %}{{ post.level }}, {% endif %}<i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <i>{{ post.venue }}</i>, <i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ post.date | default: "1900-01-01" | date: "%Y" }}
+          {% if post.level %}{{ post.level }}, {% endif %}<i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <i>{{ post.venue }}</i>, <i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {% if post.date_string %}{{ post.date_string }}{% else %}{{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}
         
         {% elsif post.collection == 'publications' %}
           {% if post.category == 'talks' %}
@@ -90,6 +90,9 @@
       {% endif %}
       {% if post.slidesurl %}
         <a href="{{ post.slidesurl }}" class="btn btn--info btn--small"><i class="fas fa-desktop" aria-hidden="true"></i> Download Slides</a>
+      {% endif %}
+      {% if post.posterurl %}
+        <a href="{{ base_path }}{{ post.posterurl }}" class="btn btn--info btn--small"><i class="fas fa-file-image" aria-hidden="true"></i> Download Poster</a>
       {% endif %}
       </p>
     
